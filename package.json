@@ -1,0 +1,12 @@
+{
+  "name": "fuse-transactions-middleware",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "backend:dev": "pnpm --filter @fuse/backend start:dev",
+    "backend:build": "pnpm --filter @fuse/backend build",
+    "db:migrate": "pnpm --filter @fuse/backend db:migrate",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  }
+}

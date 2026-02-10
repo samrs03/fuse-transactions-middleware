@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+packages/backend/node_modules/
+
+# Build
+dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Prisma
+packages/backend/prisma/migrations/*
+!packages/backend/prisma/migrations/migration_lock.toml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+postgres_data/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Generated
+packages/backend/src/generated/
