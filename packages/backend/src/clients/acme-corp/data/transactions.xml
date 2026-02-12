@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transactions>
+  <transaction>
+    <txn_id>tx_001</txn_id>
+    <description>AMZN Mktp US*123</description>
+    <amount>120.50</amount>
+    <currency>USD</currency>
+    <date>2023/10/01</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_002</txn_id>
+    <description>STARBUCKS Store 2291</description>
+    <amount>$5.50</amount>
+    <currency>USD</currency>
+    <date>Oct 02, 2023</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_003</txn_id>
+    <description>PAYPAL *EBAY</description>
+    <amount>1200.00</amount>
+    <currency>EUR</currency>
+    <date>2023-10-03</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_004</txn_id>
+    <description>UBER TRIP HELP.UBER.COM</description>
+    <amount>$18.75</amount>
+    <currency>USD</currency>
+    <date>10/04/2023</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_005</txn_id>
+    <description>AMZN Digital*1K8Zfh7G</description>
+    <amount>9.99</amount>
+    <currency>USD</currency>
+    <date>Oct 5, 2023</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_006</txn_id>
+    <description>SBX 04521 SEATTLE</description>
+    <amount>$12.30</amount>
+    <currency>USD</currency>
+    <date>2023/10/06</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_007</txn_id>
+    <description>NETFLIX.COM</description>
+    <amount>15.99</amount>
+    <currency>USD</currency>
+    <date>2023-10-07</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_008</txn_id>
+    <description>UBER *EATS HELP.UBER.COM</description>
+    <amount>32.40</amount>
+    <currency>USD</currency>
+    <date>Oct 08, 2023</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_009</txn_id>
+    <description>AMZ*KINDL US*9823</description>
+    <amount>$14.99</amount>
+    <currency>USD</currency>
+    <date>10-09-2023</date>
+  </transaction>
+  <transaction>
+    <txn_id>tx_010</txn_id>
+    <description>UNKNOWN MERCHANT 8812</description>
+    <amount>55.00</amount>
+    <currency>USD</currency>
+    <date>pending</date>
+  </transaction>
+</transactions>

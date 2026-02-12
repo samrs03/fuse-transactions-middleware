@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { AcmeCorpModule } from './clients/acme-corp/acme-corp.module';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+     // Simulates Acme Corp legacy API. Would not exist in production.
+    AcmeCorpModule,
+  ],
 })
 export class AppModule {}
