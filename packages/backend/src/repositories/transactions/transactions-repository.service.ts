@@ -1,13 +1,24 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { isEmpty } from 'lodash';
 import { PrismaService } from '@app/repositories';
 import { PreparedTransaction } from '@app/services';
-import { SaveResult } from './transactions-repository.interface';
+import { ITransactionsRepository, SaveResult } from './transactions-repository.interface';
 
 @Injectable()
-export class TransactionsRepository {
+export class TransactionsRepository implements ITransactionsRepository {
   private readonly logger = new Logger(TransactionsRepository.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
+
+  async findAll(category?: string) {
+    return this.prisma.transaction.findMany({
+      where: isEmpty(category)
+        ? undefined
+        : { merchant: { category } },
+      include: { merchant: true },
+      orderBy: { date: 'desc' },
+    });
+  }
 
   async saveMany(transactions: PreparedTransaction[]): Promise<SaveResult> {
     try {
@@ -25,7 +36,7 @@ export class TransactionsRepository {
       });
 
       this.logger.log(`Saved ${result.count} transactions, skipped ${transactions.length - result.count} duplicates`);
-       return { saved: result.count, total: transactions.length };
+      return { saved: result.count, total: transactions.length };
     } catch (error) {
       this.logger.error('Failed to save transactions', error);
       return { saved: 0, total: transactions.length };
