@@ -7,6 +7,9 @@
     "backend:build": "pnpm --filter @fuse/backend build",
     "db:migrate": "pnpm --filter @fuse/backend db:migrate",
     "docker:up": "docker compose up -d",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "types:generate": "pnpm --filter @fuse/backend swagger:generate && pnpm --filter frontend types:generate",
+    "dev": "pnpm --filter @fuse/backend start:dev & pnpm --filter frontend dev",
+    "db:seed": "pnpm --filter @fuse/backend db:seed"
   }
 }

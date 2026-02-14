@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class TransactionResponseDto {
   @ApiProperty({ example: 'tx_001' })
@@ -13,12 +13,12 @@ export class TransactionResponseDto {
   @ApiProperty({ example: 'USD' })
   currency: string;
 
-  @ApiPropertyOptional({ example: '2023-10-01' })
+  @ApiProperty({ example: '2023-10-01', type: String, nullable: true })
   date: string | null;
 
-  @ApiPropertyOptional({ example: 'Amazon' })
+  @ApiProperty({ example: 'Amazon', type: String, nullable: true })
   merchantName: string | null;
 
-  @ApiPropertyOptional({ example: 'eCommerce' })
+  @ApiProperty({ example: 'eCommerce', type: String, nullable: true })
   category: string | null;
 }

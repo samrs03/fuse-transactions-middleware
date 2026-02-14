@@ -10,15 +10,22 @@ export class TransactionsRepository implements ITransactionsRepository {
 
   constructor(private readonly prisma: PrismaService) { }
 
-  async findAll(category?: string) {
-    return this.prisma.transaction.findMany({
-      where: isEmpty(category)
-        ? undefined
-        : { merchant: { category } },
-      include: { merchant: true },
-      orderBy: { date: 'desc' },
-    });
-  }
+async findAll(category?: string) {
+  return this.prisma.transaction.findMany({
+    where: isEmpty(category)
+      ? undefined
+      : {
+          merchant: {
+            category: {
+              contains: category,
+              mode: 'insensitive',
+            },
+          },
+        },
+    include: { merchant: true },
+    orderBy: { date: 'desc' },
+  });
+}
 
   async saveMany(transactions: PreparedTransaction[]): Promise<SaveResult> {
     try {

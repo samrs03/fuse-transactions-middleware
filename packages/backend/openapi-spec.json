@@ -1,0 +1,186 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/acme-corp/legacy/transactions": {
+      "get": {
+        "description": "Returns raw XML transaction data as it would come from the client legacy system. In production, this endpoint would be replaced by the actual client API.",
+        "operationId": "AcmeCorpController_getTransactions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Raw XML transaction data returned successfully",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string",
+                  "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<transactions>\n  <transaction>\n    <txn_id>tx_001</txn_id>\n    <description>AMZN Mktp US*123</description>\n    <amount>120.50</amount>\n    <currency>USD</currency>\n    <date>2023/10/01</date>\n  </transaction>\n</transactions>"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Failed to read legacy data source"
+          }
+        },
+        "summary": "Simulates Acme Corp legacy API returning raw XML transactions",
+        "tags": [
+          "legacy"
+        ]
+      }
+    },
+    "/ingest": {
+      "post": {
+        "operationId": "IngestionController_ingest",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestionResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Fetches raw data from legacy API, normalizes, and saves to database",
+        "tags": [
+          "ingestion"
+        ]
+      }
+    },
+    "/transactions": {
+      "get": {
+        "operationId": "TransactionsController_findAll",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "eCommerce",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TransactionResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Returns processed transactions with merchant and category info",
+        "tags": [
+          "transactions"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Fuse Transactions Middleware",
+    "description": "Middleware integration for Acme Corp legacy transaction data",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "IngestionResultDto": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string",
+            "example": "successful",
+            "enum": [
+              "successful",
+              "error"
+            ]
+          },
+          "totalReceived": {
+            "type": "number",
+            "example": 10,
+            "description": "Total transactions received from legacy API"
+          },
+          "totalSaved": {
+            "type": "number",
+            "example": 8,
+            "description": "New transactions saved to database"
+          },
+          "totalSkipped": {
+            "type": "number",
+            "example": 2,
+            "description": "Transactions skipped due to duplicates"
+          },
+          "totalMatched": {
+            "type": "number",
+            "example": 7,
+            "description": "Transactions matched with a merchant"
+          }
+        },
+        "required": [
+          "result",
+          "totalReceived",
+          "totalSaved",
+          "totalSkipped",
+          "totalMatched"
+        ]
+      },
+      "TransactionResponseDto": {
+        "type": "object",
+        "properties": {
+          "txnId": {
+            "type": "string",
+            "example": "tx_001"
+          },
+          "rawDescription": {
+            "type": "string",
+            "example": "AMZN Mktp US*123"
+          },
+          "amount": {
+            "type": "string",
+            "example": "120.50"
+          },
+          "currency": {
+            "type": "string",
+            "example": "USD"
+          },
+          "date": {
+            "type": "string",
+            "example": "2023-10-01",
+            "nullable": true
+          },
+          "merchantName": {
+            "type": "string",
+            "example": "Amazon",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "example": "eCommerce",
+            "nullable": true
+          }
+        },
+        "required": [
+          "txnId",
+          "rawDescription",
+          "amount",
+          "currency",
+          "date",
+          "merchantName",
+          "category"
+        ]
+      }
+    }
+  }
+}

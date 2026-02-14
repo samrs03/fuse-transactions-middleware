@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AcmeCorpModule } from '@app/clients';
-import { IngestionModule, TransactionsModule } from '@app/controllers';
+import { IngestionModule, TransactionsModule, MerchantsModule} from '@app/controllers';
 
 @Module({
   imports: [
@@ -8,6 +8,7 @@ import { IngestionModule, TransactionsModule } from '@app/controllers';
     AcmeCorpModule,
     IngestionModule,
     TransactionsModule,
+    MerchantsModule,
   ],
 })
 export class AppModule {}
