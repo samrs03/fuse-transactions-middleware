@@ -84,6 +84,66 @@
           "transactions"
         ]
       }
+    },
+    "/transactions/convert": {
+      "get": {
+        "operationId": "TransactionsController_convert",
+        "parameters": [
+          {
+            "name": "currency",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "EUR",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConvertedTransactionResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Returns transactions with amounts converted to target currency",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/merchants": {
+      "post": {
+        "operationId": "MerchantsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMerchantDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Merchant created and transactions re-categorized"
+          }
+        },
+        "summary": "Creates a new merchant and re-categorizes unmatched transactions",
+        "tags": [
+          "merchants"
+        ]
+      }
     }
   },
   "info": {
@@ -179,6 +239,84 @@
           "date",
           "merchantName",
           "category"
+        ]
+      },
+      "ConvertedTransactionResponseDto": {
+        "type": "object",
+        "properties": {
+          "txnId": {
+            "type": "string",
+            "example": "tx_001"
+          },
+          "rawDescription": {
+            "type": "string",
+            "example": "AMZN Mktp US*123"
+          },
+          "originalAmount": {
+            "type": "string",
+            "example": "120.50"
+          },
+          "originalCurrency": {
+            "type": "string",
+            "example": "USD"
+          },
+          "convertedAmount": {
+            "type": "string",
+            "example": "110.86"
+          },
+          "convertedCurrency": {
+            "type": "string",
+            "example": "EUR"
+          },
+          "date": {
+            "type": "string",
+            "example": "2023-10-01",
+            "nullable": true
+          },
+          "merchantName": {
+            "type": "string",
+            "example": "Amazon",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "example": "eCommerce",
+            "nullable": true
+          }
+        },
+        "required": [
+          "txnId",
+          "rawDescription",
+          "originalAmount",
+          "originalCurrency",
+          "convertedAmount",
+          "convertedCurrency",
+          "date",
+          "merchantName",
+          "category"
+        ]
+      },
+      "CreateMerchantDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Starbucks"
+          },
+          "category": {
+            "type": "string",
+            "example": "Transport & Food"
+          },
+          "pattern": {
+            "type": "string",
+            "example": "starbucks|sbx",
+            "description": "Regex pattern to match transaction descriptions"
+          }
+        },
+        "required": [
+          "name",
+          "category",
+          "pattern"
         ]
       }
     }
