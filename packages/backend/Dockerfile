@@ -1,4 +1,3 @@
-# Stage 1: Build
 FROM node:22-alpine AS builder
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
@@ -17,7 +16,6 @@ RUN pnpm exec prisma generate
 COPY packages/backend/ .
 RUN pnpm build
 
-# Stage 2: Production
 FROM node:22-alpine AS production
 
 RUN apk add --no-cache openssl
@@ -40,4 +38,4 @@ RUN pnpm exec prisma generate
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "pnpm exec prisma migrate deploy && node dist/main"]
+CMD ["sh", "-c", "pnpm exec prisma migrate deploy && pnpm db:seed && node dist/main"]
